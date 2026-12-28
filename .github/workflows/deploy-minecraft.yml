@@ -181,6 +181,32 @@ jobs:
             fi
           done < deploy-plan/candidates-delete.txt
 
+          # The host returned only the first 16 KiB of the monolithic safeguard file.
+          # Deploy all safeguard modules together whenever any module is selected.
+          # Keep each under a conservative 15,000-byte ceiling; the FTP readback
+          # step remains the final integrity check.
+          if grep -Eq '^plugins/Denizen/scripts/two_person_safeguard(_[^/]+)?\.dsc$' deploy-plan/upload.txt deploy-plan/delete.txt; then
+            safeguard_files=(
+              "plugins/Denizen/scripts/two_person_safeguard.dsc"
+              "plugins/Denizen/scripts/two_person_safeguard_monitor_tasks.dsc"
+              "plugins/Denizen/scripts/two_person_safeguard_foyer.dsc"
+              "plugins/Denizen/scripts/two_person_safeguard_access.dsc"
+              "plugins/Denizen/scripts/two_person_safeguard_audit.dsc"
+            )
+            for f in "${safeguard_files[@]}"; do
+              if [[ ! -f "$f" ]]; then
+                echo "::error::Required safeguard module missing: $f"
+                exit 1
+              fi
+              bytes="$(wc -c < "$f")"
+              if (( bytes > 15000 )); then
+                echo "::error::Safeguard module exceeds 15,000-byte deployment ceiling: $f ($bytes bytes). Split only at a complete Denizen script-container boundary."
+                exit 1
+              fi
+              printf '%s\n' "$f" >> deploy-plan/upload.txt
+            done
+          fi
+
           sort -u -o deploy-plan/upload.txt deploy-plan/upload.txt
           sort -u -o deploy-plan/delete.txt deploy-plan/delete.txt
 
