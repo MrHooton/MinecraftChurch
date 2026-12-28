@@ -3,6 +3,7 @@
 # ============================================================================
 safeguard_background_monitor:
   type: task
+  debug: false
   script:
     - announce "<&a>[SAFEGUARD] Starting background monitor (checks every 30 seconds)" to_console
     - while true:
@@ -14,6 +15,7 @@ safeguard_background_monitor:
 # ============================================================================
 two_person_foyer_walk_check:
   type: task
+  debug: false
   definitions: player|world_name
   script:
     - define to_loc <[player].location>
@@ -64,6 +66,7 @@ two_person_foyer_walk_check:
 # ============================================================================
 two_person_world_monitor:
   type: task
+  debug: false
   script:
     - announce "[SAFEGUARD] World monitor pass started." to_console
     # Load all seven configuration values before checking the protected worlds.
