@@ -1,0 +1,43 @@
+{
+  "review_date": "2026-12-28",
+  "target": "Paper 26.1.2 (reported; confirm live version)",
+  "geyser_client_protocol": "Java 26.4.1",
+  "bedrock": "26.40–26.71",
+  "plugins": [
+    {
+      "name": "Geyser-Spigot",
+      "version": "2.13.0-b1358",
+      "path": "plugins/Geyser-Spigot.jar",
+      "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.13.0/builds/1358/downloads/spigot",
+      "sha256": "464c357ef558d2ce888eccbd999becede5089e9c6126eb51d51379a4aa18187a"
+    },
+    {
+      "name": "Floodgate",
+      "version": "2.2.5-b143",
+      "path": "plugins/floodgate-spigot.jar",
+      "url": "https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/143/downloads/spigot",
+      "sha256": "139e2cf7fbe5cc58f2533c1fc560395cbf1b7cd304667c6b19537e1486c628f1"
+    },
+    {
+      "name": "ViaVersion",
+      "version": "5.13.2",
+      "path": "plugins/ViaVersion-5.13.2.jar",
+      "url": "https://github.com/ViaVersion/ViaVersion/releases/download/5.13.2/ViaVersion-5.13.2.jar",
+      "sha256": "89272f936bc2248a0329a35962f1d8ef56ce0fb4f1bab203ecb6145502f4dc00"
+    },
+    {
+      "name": "ViaBackwards",
+      "version": "5.13.2",
+      "path": "plugins/ViaBackwards-5.13.2.jar",
+      "url": "https://github.com/ViaVersion/ViaBackwards/releases/download/5.13.2/ViaBackwards-5.13.2.jar",
+      "sha256": "5fa205c1fc9d2c87553bae9ef6f97a1519f4c17c71b5438ae58a46ac0e600dc0"
+    },
+    {
+      "name": "MCXboxBroadcast",
+      "version": "167",
+      "path": "plugins/Geyser-Spigot/extensions/MCXboxBroadcastExtension.jar",
+      "url": "https://github.com/MCXboxBroadcast/Broadcaster/releases/download/167/MCXboxBroadcastExtension.jar",
+      "sha256": "cc094853495484e00e5d4f8836dfc079193d85692c4ca5ed11c177ec6418ea5b"
+    }
+  ]
+}

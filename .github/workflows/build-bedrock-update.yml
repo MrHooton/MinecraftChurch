@@ -1,0 +1,30 @@
+name: Build verified Bedrock update bundle
+on:
+  push:
+    branches:
+      - update/bedrock-plugins-2026-12-28
+    paths:
+      - 'plugin-updates/2026-12-28/**'
+      - '.github/workflows/build-bedrock-update.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Download and verify pinned official JARs
+        run: python3 plugin-updates/2026-12-28/stage.py --output "${RUNNER_TEMP}/bedrock-plugins"
+      - name: Verify bundle checksums
+        run: |
+          cd "${RUNNER_TEMP}/bedrock-plugins"
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@v6
+        with:
+          name: minecraft-church-bedrock-plugins-2026-12-28
+          path: ${{ runner.temp }}/bedrock-plugins/
+          if-no-files-found: error
+          retention-days: 30
