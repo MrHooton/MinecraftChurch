@@ -208,7 +208,7 @@ two_person_safeguard_monitor:
         - if <player.world.name> == <[world_name]>:
           - define region <player.world.cuboid_region[<[region_id]>].if_null[null]>
           - if <[region]> != null:
-            - if <[region].contains_location[<player.location>]>:
+            - if <[region].contains[<player.location>]>:
               # Player was in protected region, check remaining supervision
               - wait 1t
               - run two_person_check_quit def:<player.name>|<[region_id]>|<[world_name]>
@@ -315,7 +315,7 @@ two_person_foyer_walk_check:
         - flag <[player]> sg_foyer_sign_warned_<[world_name]> expire:30s
 
     # Greeting when entering foyer cuboid
-    - if <[foyer_cuboid].contains_location[<[to_loc]>]> && !<[foyer_cuboid].contains_location[<[from_loc]>]>:
+    - if <[foyer_cuboid].contains[<[to_loc]>]> && !<[foyer_cuboid].contains[<[from_loc]>]>:
       - define greet_cd <script[two_person_foyer_config].data_key[greet_cooldown].if_null[2m]>
       - if !<[player].has_flag[sg_foyer_greeted_<[world_name]>]>:
         - foreach <script[two_person_foyer_config].data_key[greeting].if_null[<list[]>]> as:line:
@@ -323,12 +323,12 @@ two_person_foyer_walk_check:
         - flag <[player]> sg_foyer_greeted_<[world_name]> expire:<[greet_cd]>
 
     # Denied boundary enforcement (only when crossing INTO denied cuboid)
-    - if <[denied_cuboid].contains_location[<[to_loc]>]> && !<[denied_cuboid].contains_location[<[from_loc]>]>:
+    - if <[denied_cuboid].contains[<[to_loc]>]> && !<[denied_cuboid].contains[<[from_loc]>]>:
       - run two_person_foyer_enforce_denied def:<[player]>|<[world_name]>|<[return_loc]>
 
     # Safety net: if already inside denied, enforce as well (throttled).
     # This covers cases where the last-loc flag hasn't been set yet or a player logs in/teleports inside.
-    - if <[denied_cuboid].contains_location[<[to_loc]>]>:
+    - if <[denied_cuboid].contains[<[to_loc]>]>:
       - if <[player].has_flag[sg_foyer_denied_enforce_throttle_<[world_name]>]>:
         - stop
       - flag <[player]> sg_foyer_denied_enforce_throttle_<[world_name]> expire:20t
@@ -340,6 +340,7 @@ two_person_foyer_walk_check:
 two_person_world_monitor:
   type: task
   script:
+    - announce "[SAFEGUARD] World monitor pass started." to_console
     # Load all seven configuration values before checking the protected worlds.
     - define protected_worlds <script[two_person_config].data_key[protected_worlds]>
     - define supervisor_groups <script[two_person_config].data_key[supervisor_groups]>
@@ -348,6 +349,7 @@ two_person_world_monitor:
     - define exempt_worlds <script[two_person_config].data_key[exempt_worlds]>
     - define vetted_only_worlds <script[two_person_config].data_key[vetted_only_worlds]>
     - define vetted_allowed_groups <script[two_person_config].data_key[vetted_allowed_groups]>
+    - announce "[SAFEGUARD] World monitor configuration loaded: min_adults=<[min_adults]>, protected_worlds=<[protected_worlds].size>." to_console
     
     # Check each protected world
     - foreach <[protected_worlds]> as:world_name:
@@ -535,8 +537,8 @@ sgfoyer_command:
         - determine cancelled
       - define foyer_cuboid <cuboid[<[foyer_pos1]>|<[foyer_pos2]>]>
       - define denied_cuboid <cuboid[<[denied_pos1]>|<[denied_pos2]>]>
-      - define in_foyer <[foyer_cuboid].contains_location[<player.location>]>
-      - define in_denied <[denied_cuboid].contains_location[<player.location>]>
+      - define in_foyer <[foyer_cuboid].contains[<player.location>]>
+      - define in_denied <[denied_cuboid].contains[<player.location>]>
       - define min_adults <script[two_person_config].data_key[min_adults]>
       - define child_groups <script[two_person_config].data_key[child_groups]>
 
