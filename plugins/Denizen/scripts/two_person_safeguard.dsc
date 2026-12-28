@@ -335,12 +335,12 @@ two_person_foyer_walk_check:
       - run two_person_foyer_enforce_denied def:<[player]>|<[world_name]>|<[return_loc]>
 
 # ============================================================================
-# TASK: Continuous World Monitor (runs every 10 seconds)
+# TASK: Continuous World Monitor (background check every 30 seconds)
 # ============================================================================
 two_person_world_monitor:
   type: task
   script:
-    # Get configuration
+    # Load all seven configuration values before checking the protected worlds.
     - define protected_worlds <script[two_person_config].data_key[protected_worlds]>
     - define supervisor_groups <script[two_person_config].data_key[supervisor_groups]>
     - define child_groups <script[two_person_config].data_key[child_groups]>
@@ -440,6 +440,9 @@ two_person_world_monitor:
           
           # Log event
           - run two_person_log_event def:world_supervision_check_failed|multiple_children|entire_world|<[world_name]>|supervisors:<[supervisor_count]>,children_ejected:<[children_list].size>
+
+    # Diagnostic: reaching this line confirms the monitor did not stop after configuration.
+    - announce "[SAFEGUARD] World monitor pass reached end." to_console
 
 # ============================================================================
 # TASK: Enforce Denied Boundary (bounce child back if supervision insufficient)
